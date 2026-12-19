@@ -1,0 +1,9 @@
+[package]
+name = "mod-holdfast"
+version = "0.2.0"
+edition = "2024"
+
+[dependencies]
+# The pinned SDK is fetched into .horizon/sdk by `cargo horizon-mod`; the game's
+# native build compiles this crate against the same prebuilt API libraries.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
