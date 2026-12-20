@@ -1771,6 +1771,20 @@ impl HmiState {
         self.off_swing_ticked_20tps = false;
     }
 
+    /// Drops the HMI spear charge pose. The spear's charge is drawn by the
+    /// game's own first-person spear animation while the item is in use; this
+    /// keeps HMI's counters from flashing a raised pose when the use ends.
+    pub fn clear_spear_charge(&mut self) {
+        self.spear_counter_m = 0.0;
+        self.spear_counter_o = 0.0;
+        self.can_dismount_counter = 0.0;
+        self.can_dismount_counter_o = 0.0;
+        self.can_knockback_counter = 0.0;
+        self.can_knockback_counter_o = 0.0;
+        self.hit_impact_counter = 0.0;
+        self.hit_impact_counter_o = 0.0;
+    }
+
     pub fn main_swing(&self, partial: f32) -> f32 {
         if !self.main_hand_swinging {
             return 0.0;

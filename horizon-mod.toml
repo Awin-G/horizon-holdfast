@@ -1,6 +1,6 @@
 id = "holdfast"
 name = "Holdfast"
-version = "0.2.0"
+version = "0.2.1"
 description = "第一人称手臂与手持物品动画：挥砍、挖掘、放置、进食、饮用、弓弩盾、物品物理、3D 手持方块、手部粒子、检视与设置菜单。"
 authors = ["Holdfast"]
 license = "MIT"

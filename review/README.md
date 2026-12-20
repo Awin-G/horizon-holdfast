@@ -15,4 +15,5 @@
   - `policy-skip-namespaces-minecraft.png`：左 HMI 剑 vs 右 `skip_namespaces: ["minecraft"]` 原版剑；`policy-skip-item-sword.png`：`skip_items` 命中剑回原版；`policy-only-namespaces-minecraft-lantern.png`：`only_namespaces` + 灯笼仍 HMI。
   - 动态光源相关截图已随功能移除删除（用户驳回，不再实现）。
   - P3 状态自验（大平台 + 3×3 脚手架塔 + 9×9 水池）：`p3-arena-day.png`、`p3-walk.png`、`p3-sneak.png`、`p3-fall.png`、`p3-swim.png`、`p3-climbing.png`、`p3-left-hand-mode.png`、`p3-empty-hand.png`、`p3-spectator.png`、`p3-shield-main-hand.png`。
+- 0.2.1 长矛蓄力对照（铁矛，按住右键 0→13s，每行 4 帧）：`spear-charge-vanilla.png`（Enabled 关，纯原版）、`spear-charge-holdfast-before.png`（0.2.0 旧版：只举起不回落）、`spear-charge-holdfast-0.2.1.png`（新版：与原件一致，约 12s 回普通握姿；末行含松手后）。
 - 根目录更早的原型 GIF/PNG（`sword-swing.gif` 等）已清理，避免与当前 0.2.0 行为混淆；最终行为以 `final/` 与 README 的“已验证”说明为准。

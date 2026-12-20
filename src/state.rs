@@ -288,6 +288,18 @@ pub fn frame(host: &mut dyn ClientHost, elapsed: Duration, partial: f32) {
                 if breaking && !using_item {
                     s.hmi.on_swing_ex(true, &s.main, &s.cfg, true);
                 }
+                // The spear's charge animation is the game's own (see
+                // `evaluate_both`); keep HMI's charge counters at zero so the
+                // HMI pose cannot flash when the use ends.
+                let spear_use = using_item
+                    && if active_main_hand {
+                        s.main.is_spear()
+                    } else {
+                        s.off.is_spear()
+                    };
+                if spear_use {
+                    s.hmi.clear_spear_charge();
+                }
             } else {
                 s.hmi.particles.clear();
             }
@@ -351,6 +363,23 @@ pub fn evaluate_both(host: &dyn ClientHost, partial: f32) -> Option<BothHands> {
         if skipped {
             return;
         }
+        let using = host.local_item_use();
+        // A spear's right-click charge is drawn by the game's own first-person
+        // spear animation: it rotates with accelerating sway and returns to
+        // the normal grip when the damage window ends. The HMI 5.1.1 spear
+        // pose only raises and would keep holding after damage stops, so both
+        // hands are left to vanilla while a spear is in use. Idle and the
+        // left-click jab still use the HMI pose.
+        let spear_using = using.as_ref().is_some_and(|u| {
+            if u.hand == Hand::Main {
+                s.main.is_spear()
+            } else {
+                s.off.is_spear()
+            }
+        });
+        if spear_using {
+            return;
+        }
         let main_hand_left = host.gui_options().main_hand_left;
         let main_left = main_hand_left;
         let off_left = !main_hand_left;
@@ -377,7 +406,6 @@ pub fn evaluate_both(host: &dyn ClientHost, partial: f32) -> Option<BothHands> {
         // using hand; a charged crossbow in the main hand hides the off hand.
         let bow_like = |id: &str| matches!(id, "minecraft:bow" | "minecraft:crossbow");
         let charged = |flags: &ItemFlags| flags.is_charged_crossbow;
-        let using = host.local_item_use();
         let using_hand = using.as_ref().map(|u| u.hand);
         let main_using = using.as_ref().filter(|u| u.hand == Hand::Main).map(|u| UseTiming {
             ticks_used: u.ticks_used,
