@@ -1,5 +1,7 @@
 # Holdfast
 
+> 仓库：<https://github.com/Awin-G/horizon-holdfast> · MIT
+>
 > Horizon 26.3 原生客户端模组 · `id = holdfast` · `0.2.0` · MIT
 >
 > Punchy 水准的第一人称手臂与手持物品动画：挥砍、挖掘、放置、进食、弓弩、盾、物品物理、3D 手持方块、检视与 F8 设置菜单。
@@ -55,6 +57,10 @@ Holdfast 是 **Horizon** 的原生 Rust 模组（`side = "client"`，API 0.2）�
 12. 仅针对 `horizon-mod.toml` 钉住的 Horizon 26.3 构建（`7da7e25…`，mixin 兼容串 `4b21053b…`）编译；换版本需重新构建。
 
 ## 环境与构建
+
+```bash
+git clone git@github.com:Awin-G/horizon-holdfast.git mods/holdfast
+```
 
 - Horizon 26.3 检出（`Horizon/`），原生模组 API 0.2；
 - 预置 SDK：`$HOME/.cache/horizon-sdk`（或 `HORIZON_PREBUILT_SDK`）；
